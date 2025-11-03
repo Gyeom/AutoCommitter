@@ -18,11 +18,27 @@
 - [ ] Configure the [CODECOV_TOKEN](https://docs.codecov.com/docs/quick-start) secret for automated test coverage reports on PRs
 
 <!-- Plugin description -->
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+**AutoCommitter** is an intelligent commit message generator for IntelliJ IDEA that analyzes your code changes and automatically suggests meaningful commit messages.
 
-This specific section is a source for the [plugin.xml](/src/main/resources/META-INF/plugin.xml) file which will be extracted by the [Gradle](/build.gradle.kts) during the build process.
+## Features
 
-To keep everything working, do not remove `<!-- ... -->` sections. 
+- **Automatic Diff Analysis**: Analyzes your Git changes to understand what you've modified
+- **Smart Message Generation**: Creates contextually relevant commit messages based on file changes
+- **Convention Support**: Supports Conventional Commits, Angular, and custom conventions
+- **Multi-language**: Supports English and Korean commit messages
+- **AI Integration**: Optional AI-powered message generation using OpenAI, Claude, or local models
+- **Customizable Templates**: Define your own commit message templates
+- **One-Click Generation**: Generate commit messages with a single click or keyboard shortcut (Alt+G)
+
+## How It Works
+
+1. Make your code changes
+2. Open the commit dialog (Cmd/Ctrl + K)
+3. Click the "Generate Commit Message" button or press Alt+G
+4. Select from 3 suggested commit messages
+5. Edit if needed and commit!
+
+AutoCommitter helps maintain consistent commit message style across your team while saving time on writing descriptive commit messages.
 <!-- Plugin description end -->
 
 ## Installation

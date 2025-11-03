@@ -5,11 +5,40 @@
     <vendor>gyeom</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.gyeom.autocommitter.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.gyeom.autocommitter.startup.MyProjectActivity" />
+        <!-- Settings -->
+        <applicationService serviceImplementation="com.github.gyeom.autocommitter.settings.AutoCommitterSettings"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.github.gyeom.autocommitter.settings.AutoCommitterConfigurable"
+                id="com.github.gyeom.autocommitter.settings.AutoCommitterConfigurable"
+                displayName="AutoCommitter"/>
+
+        <!-- Services -->
+        <projectService serviceImplementation="com.github.gyeom.autocommitter.services.DiffAnalyzerService"/>
+        <projectService serviceImplementation="com.github.gyeom.autocommitter.services.MessageGeneratorService"/>
+
+        <!-- Startup Activity -->
+        <postStartupActivity implementation="com.github.gyeom.autocommitter.startup.AutoCommitterStartupActivity" />
+
+        <!-- Checkin Handler -->
+        <checkinHandlerFactory implementation="com.github.gyeom.autocommitter.checkin.AutoCommitterCheckinHandlerFactory" />
     </extensions>
+
+    <actions>
+        <!-- Main Commit Message Generation Action -->
+        <action id="AutoCommitter.GenerateCommitMessage"
+                class="com.github.gyeom.autocommitter.actions.GenerateCommitMessageAction"
+                text="Generate Commit Message"
+                description="Generate commit message with AI"
+                icon="AllIcons.Actions.SuggestedRefactoringBulb">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="first"/>
+            <add-to-group group-id="VcsGroups" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt G"/>
+        </action>
+    </actions>
 </idea-plugin>

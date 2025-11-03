@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew clean build:*)",
+      "Bash(./gradlew dependencies:*)",
+      "Bash(./gradlew compileKotlin:*)",
+      "Bash(./gradlew buildPlugin:*)",
+      "Bash(tree:*)",
+      "Bash(./gradlew clean buildPlugin:*)",
+      "Bash(chmod:*)",
+      "Bash(./test_claude_api.sh:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
